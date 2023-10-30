@@ -32,7 +32,7 @@ async def tt_um_ttl74hc595_v2(dut):
     dut.ui_in.value = 0b1110_1111 # ~G
     await ClockCycles(dut.clk, 10)
 
-    assert dut.uo_out == 0
+    assert dut.uio_out == 0
 
 
     dut._log.info("shift << 1 set")
@@ -45,7 +45,7 @@ async def tt_um_ttl74hc595_v2(dut):
     await ClockCycles(dut.clk, 10)
     dut.ui_in.value = 0b1110_1111 # rck
 
-    assert dut.uo_out == 1
+    assert dut.uio_out == 1
 
     dut._log.info("shift << 7 set")
     for i in range(7):
@@ -59,7 +59,7 @@ async def tt_um_ttl74hc595_v2(dut):
     await ClockCycles(dut.clk, 10)
     dut.ui_in.value = 0b1110_1111 # rck
 
-    assert dut.uo_out == 0b1000_0000
+    assert dut.uio_out == 0b1000_0000
 
     dut._log.info("shift << 8 set")
     for i in range(8):
@@ -73,7 +73,7 @@ async def tt_um_ttl74hc595_v2(dut):
     await ClockCycles(dut.clk, 10)
     dut.ui_in.value = 0b1110_1111 # rck
 
-    assert dut.uo_out == 0b1111_1111
+    assert dut.uio_out == 0b1111_1111
 
     dut._log.info("shift << 8 clr")
     for i in range(8):
@@ -87,4 +87,4 @@ async def tt_um_ttl74hc595_v2(dut):
     await ClockCycles(dut.clk, 10)
     dut.ui_in.value = 0b1110_1111 # rck
 
-    assert dut.uo_out == 0b0000_0000
+    assert dut.uio_out == 0b0000_0000
